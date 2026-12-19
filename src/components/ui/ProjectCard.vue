@@ -8,6 +8,10 @@ const props = defineProps<{ project: Project; featured?: boolean }>()
 const content = localizedPortfolio
 const player = ref<HTMLIFrameElement>()
 const playing = ref(false)
+const hasFourLinks = computed(() => {
+  const { brief, href, repo, demo } = props.project
+  return Boolean(brief && href && repo && demo)
+})
 const videoId = computed(() => {
   const demo = props.project.demo
   if (!demo) return
@@ -15,7 +19,6 @@ const videoId = computed(() => {
   const id = url.hostname === 'youtu.be' ? url.pathname.slice(1) : url.searchParams.get('v')
   return id && /^[\w-]{11}$/.test(id) ? id : undefined
 })
-const captionId = computed(() => props.project.videoCaption ? `${props.project.id}-caption` : undefined)
 
 async function playDemo() {
   playing.value = true
@@ -37,7 +40,6 @@ async function playDemo() {
           ref="player"
           :src="`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&amp;playsinline=1`"
           :title="`${content.ui.projects.videoTitle} ${project.title}`"
-          :aria-describedby="captionId"
           class="h-full w-full"
           allow="autoplay; encrypted-media; picture-in-picture; web-share"
           allowfullscreen
@@ -46,7 +48,6 @@ async function playDemo() {
           v-else
           type="button"
           :aria-label="`${content.ui.projects.play} ${project.title}`"
-          :aria-describedby="captionId"
           class="group/demo relative grid h-full w-full place-items-center focus-visible:outline-offset-[-4px]"
           @click="playDemo"
         >
@@ -60,7 +61,6 @@ async function playDemo() {
           </span>
         </button>
       </div>
-      <figcaption v-if="project.videoCaption" :id="captionId" class="mt-3 text-sm leading-6 text-[var(--color-muted)]">{{ project.videoCaption }}</figcaption>
     </figure>
     <h3 class="mt-5 font-[var(--font-display)] text-3xl font-semibold tracking-[-0.04em] transition-colors group-hover:text-[var(--color-accent-strong)]">{{ project.title }}</h3>
     <p class="body-copy mt-4 leading-7">{{ project.summary }}</p>
@@ -70,11 +70,54 @@ async function playDemo() {
     <div class="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-6 text-xs text-[var(--color-muted)]">
       <span v-for="tag in project.tags" :key="tag">{{ tag }}</span>
     </div>
-    <div class="mt-5 flex flex-wrap gap-x-5 gap-y-1">
-      <a v-if="project.brief" :href="project.brief.href" target="_blank" rel="noreferrer" class="text-link text-sm">{{ project.brief.label }} <ArrowUpRight class="h-4 w-4" aria-hidden="true" /></a>
-      <a v-if="project.href" :href="project.href" target="_blank" rel="noreferrer" class="text-link text-sm">{{ content.ui.projects.product }} <ArrowUpRight class="h-4 w-4" aria-hidden="true" /></a>
-      <a v-if="project.repo" :href="project.repo" target="_blank" rel="noreferrer" class="text-link text-sm">{{ content.ui.projects.source }} <ArrowUpRight class="h-4 w-4" aria-hidden="true" /></a>
-      <a v-if="project.demo" :href="project.demo" target="_blank" rel="noreferrer" class="text-link text-sm">{{ content.ui.projects.demo }} <Play class="h-4 w-4" aria-hidden="true" /></a>
+    <div class="mt-5 flex flex-wrap gap-x-5 gap-y-1" :class="{ 'project-actions--four': hasFourLinks }">
+      <a v-if="project.brief" :href="project.brief.href" target="_blank" rel="noreferrer" class="text-link text-sm" :aria-label="project.brief.label">
+        <span class="action-label">{{ project.brief.label }}</span>
+        <span v-if="hasFourLinks" class="action-label-short">PDF</span>
+        <ArrowUpRight v-else class="h-4 w-4" aria-hidden="true" />
+      </a>
+      <a v-if="project.href" :href="project.href" target="_blank" rel="noreferrer" class="text-link text-sm" :aria-label="content.ui.projects.product">
+        <span class="action-label">{{ content.ui.projects.product }}</span>
+        <span v-if="hasFourLinks" class="action-label-short">{{ content.ui.projects.shortProduct }}</span>
+        <ArrowUpRight v-else class="h-4 w-4" aria-hidden="true" />
+      </a>
+      <a v-if="project.repo" :href="project.repo" target="_blank" rel="noreferrer" class="text-link text-sm">
+        {{ content.ui.projects.source }}
+        <ArrowUpRight v-if="!hasFourLinks" class="h-4 w-4" aria-hidden="true" />
+      </a>
+      <a v-if="project.demo" :href="project.demo" target="_blank" rel="noreferrer" class="text-link text-sm" :aria-label="content.ui.projects.demo">
+        <span class="action-label">{{ content.ui.projects.demo }}</span>
+        <span v-if="hasFourLinks" class="action-label-short">YouTube</span>
+        <Play v-else class="h-4 w-4" aria-hidden="true" />
+      </a>
     </div>
   </article>
 </template>
+
+<style scoped>
+.project-actions--four {
+  container-type: inline-size;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  column-gap: 0.375rem;
+  white-space: nowrap;
+}
+
+.project-actions--four .text-link {
+  font-size: 0.8125rem;
+}
+
+.action-label-short {
+  display: none;
+}
+
+@container (width < 26rem) {
+  .project-actions--four .action-label { display: none; }
+  .action-label-short { display: inline; }
+}
+
+@container (width < 29.5rem) {
+  .project-actions--four:lang(en) .action-label { display: none; }
+  .project-actions--four:lang(en) .action-label-short { display: inline; }
+}
+</style>

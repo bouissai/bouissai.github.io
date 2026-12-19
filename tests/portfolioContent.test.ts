@@ -45,7 +45,6 @@ describe('portfolio content', () => {
     expect(dealHearts).toMatchObject({
       title: 'Deal Hearts',
       demo: dealHeartsDemo,
-      videoCaption: expect.stringContaining('32 s'),
     })
     expect(dealHearts?.tags).toEqual(expect.arrayContaining(['React Native', 'Expo', 'SQLite']))
     expect(dealHearts?.demo).toMatch(/^https:\/\/youtu\.be\/[\w-]{11}$/)

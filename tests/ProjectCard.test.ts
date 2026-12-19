@@ -7,23 +7,21 @@ import { dealHeartsDemo, projects } from '@/data/portfolio'
 describe('project cards', () => {
   afterEach(() => setLocale('fr'))
 
-  it.each(['fr', 'en'] as const)('keeps the B Market links and accessible caption in %s', async (language) => {
+  it.each(['fr', 'en'] as const)('keeps the B Market links without a video caption in %s', async (language) => {
     setLocale(language)
     const { projects, caseStudies } = localizedPortfolio.value
     const project = projects.find((item) => item.id === 'bmarket')!
     const wrapper = mount(ProjectCard, { props: { project } })
-    const caption = wrapper.get('figcaption')
-    expect(caption.text()).toContain(language === 'fr' ? 'sans son' : 'in French')
+    expect(wrapper.find('figcaption').exists()).toBe(false)
     const button = wrapper.get('button')
     expect(button.attributes('aria-label')).toContain(language === 'fr' ? 'Lire' : 'Play')
-    expect(button.attributes('aria-describedby')).toBe(caption.attributes('id'))
     await button.trigger('click')
-    expect(wrapper.get('iframe').attributes('aria-describedby')).toBe(caption.attributes('id'))
+    expect(wrapper.get('iframe').attributes('title')).toContain('B Market')
     const links = wrapper.findAll('a[target="_blank"]')
-    expect(links.map((link) => link.attributes('href'))).toEqual(expect.arrayContaining([
-      'https://youtu.be/ghMOPZ7zMuY', '/projects/bmarket/fiche-projet.pdf',
-      'https://bmarket.fr', 'https://github.com/bouissai/b-market',
-    ]))
+    expect(links.map((link) => link.attributes('href'))).toEqual([
+      '/projects/bmarket/fiche-projet.pdf', 'https://bmarket.fr',
+      'https://github.com/bouissai/b-market', 'https://youtu.be/ghMOPZ7zMuY',
+    ])
     expect(links.some((link) => link.text().includes('YouTube'))).toBe(true)
     const study = caseStudies.find((item) => item.id === 'b-market')!
     expect(study.links.map((link) => link.href)).toContain(`#${wrapper.attributes('id')}`)

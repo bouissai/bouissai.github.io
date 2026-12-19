@@ -52,7 +52,6 @@ export type Project = {
   projectImageWidth?: number
   projectImageHeight?: number
   projectImagePosition?: string
-  videoCaption?: string
   brief?: { href: string; label: string }
   featured?: boolean
 }
@@ -176,7 +175,6 @@ export const projects: Project[] = [
       'Tests et déploiement de l’image Docker sur un VPS avec GitHub Actions',
     ],
     tags: bMarket.tags, href: bMarket.href, repo: bMarket.repo, demo: bMarket.demo,
-    videoCaption: 'Démo sans son · 32 s. De la recette au panier, découvrez le prix estimé, la demande d’accord en cas de rupture et le stock affiché en vitrine.',
     brief: { href: bMarket.brief, label: 'Fiche projet (PDF)' },
   },
   { id: 'mts', type: 'academic', title: 'MTS', summary: 'Application conçue pour une entreprise de transport. Elle suit la rémunération des chauffeurs, archive les bons de livraison et gère les sociétés clientes. Elle facilite la recherche d’un bon et de ses détails pour traiter les incidents.', features: ['Gestion chauffeurs, clients et paiements', 'Recherche et archivage des bons de livraison', 'Export Excel'], tags: ['Spring Boot', 'Angular', 'PostgreSQL'], demo: 'https://www.youtube.com/watch?v=TurXDLKvCBU' },
@@ -189,7 +187,6 @@ export const projects: Project[] = [
       'Jeu hors ligne avec sauvegarde locale',
     ],
     tags: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Zod'], demo: dealHeartsDemo,
-    videoCaption: 'Démo sans son · 32 s. Deux missions en pixel art à Lyon et Dublin, puis le duel Festival Minuit.',
   },
   { id: 'monkey-quest', type: 'academic', title: 'MonkeyQuest', summary: 'Application de défis urbains à Grenoble, pensée autour de la découverte et de l’interaction locale.', features: ['Carte interactive', 'Authentification & profils', 'Géolocalisation et visites'], tags: ['Spring Boot', 'Angular', 'Heroku'], demo: 'https://www.youtube.com/watch?v=t_VteTAYGzc' }
 ]
