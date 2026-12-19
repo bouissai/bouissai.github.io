@@ -7,8 +7,9 @@ import App from '@/App.vue'
 describe('hero and header', () => {
   it('renders equal procurement and engineering markers with working CV path', () => {
     const wrapper = mount(HeroSection)
-    expect(wrapper.text()).toContain('Je pilote')
-    expect(wrapper.text()).toContain('Je construis')
+    expect(wrapper.text()).toContain('Analyse des offres')
+    expect(wrapper.text()).toContain('Développement full stack')
+    expect(wrapper.text()).toContain('conseil en transformation des achats')
     expect(wrapper.get('a[href="/docs/CV_Ilyass_achat.pdf"]').attributes('target')).toBe('_blank')
   })
 

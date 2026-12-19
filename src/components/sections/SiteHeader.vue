@@ -34,7 +34,7 @@ onBeforeUnmount(() => {
 
 <template>
   <header class="sticky top-0 z-40 h-[var(--header-height)] border-b border-black/8 bg-[var(--color-canvas)]">
-    <div class="header-inner flex h-full items-center justify-between gap-5">
+    <div class="header-inner flex h-full items-center justify-between gap-2 sm:gap-5">
       <a href="#home" class="inline-flex min-h-12 items-center font-[var(--font-display)] text-sm font-bold uppercase tracking-[0.08em]">
         Ilyass <span class="ml-1 text-[var(--color-accent)]">Bouissa.</span>
       </a>

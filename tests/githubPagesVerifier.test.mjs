@@ -15,6 +15,20 @@ async function fixture(html, files = {}) {
 }
 
 test('derives local, user and project site bases', () => { assert.equal(expectedBase(''), '/'); assert.equal(expectedBase('bouissai/bouissai.github.io'), '/'); assert.equal(expectedBase('bouissai/portfolio'), '/portfolio/') })
-test('accepts external and special URL schemes', async () => { const root = await fixture('<a href="https://example.com">x</a><a href="mailto:a@b.fr">m</a><a href="#top">h</a><img src="data:image/png;base64,AA">', { 'docs/CV_Ilyass_achat.pdf': 'cv' }); assert.deepEqual(await verifyBuild({ projectRoot: root, outDir: 'dist', repository: 'bouissai/bouissai.github.io', configuredBase: '/' }), []) })
+test('accepts external and special URL schemes', async () => { const root = await fixture('<a href="https://example.com">x</a><a href="mailto:a@b.fr">m</a><a href="#top">h</a><img src="data:image/png;base64,AA">', {
+    'docs/CV_Ilyass_achat.pdf': 'cv',
+    'docs/Resume.pdf': 'resume',
+    'projects/bmarket/demo.mp4': 'demo',
+    'projects/bmarket/apercu.jpg': 'poster',
+    'projects/bmarket/fiche-projet.pdf': 'brief',
+  }); assert.deepEqual(await verifyBuild({ projectRoot: root, outDir: 'dist', repository: 'bouissai/bouissai.github.io', configuredBase: '/' }), []) })
 test('reports public paths, missing assets and wrong base', async () => { const root = await fixture('<script src="/public/app.js"></script><img src="/missing.png">', { 'docs/CV_Ilyass_achat.pdf': 'cv' }); const errors = await verifyBuild({ projectRoot: root, outDir: 'dist', repository: 'bouissai/portfolio', configuredBase: '/' }); assert.ok(errors.some((error) => error.includes('expected base'))); assert.ok(errors.some((error) => error.includes('/public/'))); assert.ok(errors.some((error) => error.includes('missing.png'))) })
 test('validates CSS references and required CV', async () => { const root = await fixture('<link rel="stylesheet" href="/assets/app.css">', { 'assets/app.css': '.hero{background:url(/photo.webp)}' }); const errors = await verifyBuild({ projectRoot: root, outDir: 'dist', repository: 'bouissai/bouissai.github.io', configuredBase: '/' }); assert.ok(errors.some((error) => error.includes('photo.webp'))); assert.ok(errors.some((error) => error.includes('CV_Ilyass_achat.pdf'))) })
+
+test('requires both resumes and all B Market assets in the deployed build', async () => {
+  const root = await fixture('<div id="app"></div>')
+  const errors = await verifyBuild({ projectRoot: root })
+  for (const name of ['CV_Ilyass_achat.pdf', 'Resume.pdf', 'demo.mp4', 'apercu.jpg', 'fiche-projet.pdf']) {
+    assert.ok(errors.some((error) => error.endsWith('/' + name)), name)
+  }
+})

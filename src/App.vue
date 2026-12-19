@@ -12,7 +12,7 @@ import { localizedPortfolio, locale } from '@/i18n'
 </script>
 
 <template>
-  <div class="site-shell min-h-dvh bg-[var(--color-canvas)] text-[var(--color-ink)]">
+  <div :lang="locale" class="site-shell min-h-dvh bg-[var(--color-canvas)] text-[var(--color-ink)]">
     <a class="skip-link" href="#home">{{ localizedPortfolio.ui.skipToContent }}</a>
     <SiteHeader />
     <Transition name="language-swap" mode="out-in">

@@ -9,10 +9,10 @@ const content = localizedPortfolio
 
 <template>
   <section id="home" data-snap-section aria-labelledby="home-title" class="flex items-center overflow-hidden py-12 sm:py-16">
-    <div class="section-inner grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.68fr)] lg:gap-20">
+    <div class="section-inner grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.68fr)] lg:gap-20">
       <motion.div :initial="{ opacity: 0, y: 24 }" :animate="{ opacity: 1, y: 0 }" :transition="{ duration: 0.58, ease: 'easeOut' }">
         <p class="eyebrow">{{ content.heroContent.eyebrow }}</p>
-        <h1 id="home-title" class="display-title mt-6 max-w-5xl text-[clamp(3rem,7vw,7rem)]">{{ content.heroContent.title }}</h1>
+        <h1 id="home-title" class="display-title mt-6 max-w-5xl text-[clamp(min(3rem,12vw),7vw,7rem)]">{{ content.heroContent.title }}</h1>
         <p class="body-copy mt-7 text-lg leading-8 sm:text-xl">{{ content.heroContent.description }}</p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <BaseButton v-for="action in content.heroContent.actions" :key="action.id" :label="action.label" :href="action.href" :target="action.external ? '_blank' : '_self'" :variant="action.variant" :block="action.variant !== 'text'" />

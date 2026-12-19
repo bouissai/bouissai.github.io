@@ -23,8 +23,14 @@ describe('portfolio content', () => {
   it('keeps one procurement and one engineering case study', () => {
     expect(caseStudies.map((study) => study.pillar).toSorted())
       .toEqual(['engineering', 'procurement'])
-    expect(caseStudies.find((study) => study.id === 'b-market')?.proofs)
-      .toEqual(expect.arrayContaining(['Back-office & statistiques', 'CI/CD vers un VPS']))
+    const study = caseStudies.find((item) => item.id === 'b-market')
+    expect(study?.proofs).toEqual(expect.arrayContaining([
+      expect.stringContaining('11 disponibles'),
+      expect.stringContaining('rupture partielle'),
+      expect.stringContaining('estimation'),
+    ]))
+    expect(projects.find((project) => project.id === 'bmarket')?.features)
+      .toContainEqual(expect.stringContaining('VPS avec GitHub Actions'))
   })
 
   it('keeps secondary projects compact and links optional', () => {
@@ -59,7 +65,7 @@ describe('portfolio content', () => {
       .toEqual(['mts', 'monkey-quest'])
   })
 
-  it('orders the journey from current role to earlier roles and training', () => {
+  it('orders the journey from the most recent role to earlier roles and training', () => {
     expect(journey[0]?.organization).toContain('La Poste')
     expect(journey.map((item) => item.kind)).toContain('education')
   })
