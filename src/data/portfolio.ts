@@ -52,7 +52,7 @@ export type Project = {
   projectImageWidth?: number
   projectImageHeight?: number
   projectImagePosition?: string
-  video?: { poster: string; caption: string; label: string; linkLabel: string }
+  videoCaption?: string
   brief?: { href: string; label: string }
   featured?: boolean
 }
@@ -128,8 +128,7 @@ export const bMarket = {
   title: 'B Market',
   href: 'https://bmarket.fr',
   repo: 'https://github.com/bouissai/b-market',
-  demo: '/projects/bmarket/demo.mp4',
-  poster: '/projects/bmarket/apercu.jpg',
+  demo: 'https://youtu.be/ghMOPZ7zMuY',
   brief: '/projects/bmarket/fiche-projet.pdf',
   tags: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Docker', 'GitHub Actions'],
 }
@@ -165,6 +164,8 @@ export const caseStudies: CaseStudy[] = [
   }
 ]
 
+export const dealHeartsDemo = 'https://youtu.be/OTfgUr9btaQ'
+
 export const projects: Project[] = [
   {
     id: bMarket.id, type: 'personal', title: bMarket.title, featured: true,
@@ -175,14 +176,21 @@ export const projects: Project[] = [
       'Tests et déploiement de l’image Docker sur un VPS avec GitHub Actions',
     ],
     tags: bMarket.tags, href: bMarket.href, repo: bMarket.repo, demo: bMarket.demo,
-    video: {
-      poster: bMarket.poster, label: 'Démo de B Market, 32 secondes, sans son', linkLabel: 'Démo (MP4)',
-      caption: 'Démo sans son · 32 s. De la recette au panier, découvrez le prix estimé, la demande d’accord en cas de rupture et le stock affiché en vitrine.',
-    },
+    videoCaption: 'Démo sans son · 32 s. De la recette au panier, découvrez le prix estimé, la demande d’accord en cas de rupture et le stock affiché en vitrine.',
     brief: { href: bMarket.brief, label: 'Fiche projet (PDF)' },
   },
   { id: 'mts', type: 'academic', title: 'MTS', summary: 'Application conçue pour une entreprise de transport. Elle suit la rémunération des chauffeurs, archive les bons de livraison et gère les sociétés clientes. Elle facilite la recherche d’un bon et de ses détails pour traiter les incidents.', features: ['Gestion chauffeurs, clients et paiements', 'Recherche et archivage des bons de livraison', 'Export Excel'], tags: ['Spring Boot', 'Angular', 'PostgreSQL'], demo: 'https://www.youtube.com/watch?v=TurXDLKvCBU' },
-  { id: 'deal-hearts', type: 'personal', title: 'Deal Hearts', summary: 'Jeu narratif mobile qui transforme les fondamentaux de la négociation en choix, conséquences et débriefs.', features: ['Visual Novel pédagogique, jouable hors ligne', 'Moteur de choix déterministe et contenu versionné', 'Sauvegarde locale et progression par compétences'], tags: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Zod'], demo: 'https://youtu.be/zwlI8cqxfh8' },
+  {
+    id: 'deal-hearts', type: 'personal', title: 'Deal Hearts',
+    summary: 'Pourquoi renouveler 120 abonnements pour 80 utilisateurs ? Dans ce jeu mobile, le joueur mène l’enquête, négocie avec le fournisseur et mesure le coût de ses choix sur trois ans.',
+    features: [
+      'Six missions d’achats IT dans cinq villes',
+      'Des rencontres qui ouvrent de nouvelles destinations',
+      'Jeu hors ligne avec sauvegarde locale',
+    ],
+    tags: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Zod'], demo: dealHeartsDemo,
+    videoCaption: 'Démo sans son · 32 s. Deux missions en pixel art à Lyon et Dublin, puis le duel Festival Minuit.',
+  },
   { id: 'monkey-quest', type: 'academic', title: 'MonkeyQuest', summary: 'Application de défis urbains à Grenoble, pensée autour de la découverte et de l’interaction locale.', features: ['Carte interactive', 'Authentification & profils', 'Géolocalisation et visites'], tags: ['Spring Boot', 'Angular', 'Heroku'], demo: 'https://www.youtube.com/watch?v=t_VteTAYGzc' }
 ]
 

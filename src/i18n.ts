@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 import type { CaseStudy, Expertise, JourneyItem, LinkAction, NavLink, Project } from '@/data/portfolio'
-import { bMarket, caseStudies, contactContent, expertise, heroContent, journey, navLinks, projects, socials } from '@/data/portfolio'
+import { bMarket, caseStudies, contactContent, dealHeartsDemo, expertise, heroContent, journey, navLinks, projects, socials } from '@/data/portfolio'
 
 export type Locale = 'fr' | 'en'
 
@@ -15,7 +15,7 @@ export type UiCopy = {
   language: { switchToFrench: string; switchToEnglish: string; current: string }
   expertise: { eyebrow: string; title: string; description: string }
   caseStudies: { eyebrow: string; title: string; description: string }
-  projects: { eyebrow: string; title: string; description: string; academicLabel: string; featured: string; technical: string; product: string; source: string; demo: string; videoTitle: string }
+  projects: { eyebrow: string; title: string; description: string; academicLabel: string; featured: string; technical: string; product: string; source: string; demo: string; play: string; videoTitle: string }
   journey: { eyebrow: string; title: string; description: string; experiences: string; experienceCount: string; experienceAria: string; education: string; educationCount: string; educationAria: string; currentJob: string; pastJob: string; currentEducation: string; pastEducation: string }
   contact: { eyebrow: string; title: string; scheduleCall: string; writeEmail: string }
   footer: { label: string; navAria: string }
@@ -45,7 +45,7 @@ const frenchUi: UiCopy = {
   language: { switchToFrench: 'Passer en français', switchToEnglish: 'Switch to English', current: 'Langue actuelle' },
   expertise: { eyebrow: 'Expertise', title: 'Deux expertises. Un seul regard.', description: 'Je relie les enjeux économiques, métier et techniques pour prendre de meilleures décisions numériques.' },
   caseStudies: { eyebrow: 'Réalisations', title: 'Du choix d’un logiciel à sa conception.', description: 'À La Poste, j’ai comparé des solutions de paiement. Pour la boucherie familiale, j’ai développé un outil de réservation.' },
-  projects: { eyebrow: 'Projets techniques', title: 'Je garde les mains dans le code.', description: 'Découvrez le parcours client de B Market, un jeu de négociation sur mobile et deux projets universitaires.', academicLabel: 'Projets académiques', featured: 'Projet phare', technical: 'Projet technique', product: 'Voir le produit', source: 'Code source', demo: 'Démonstration', videoTitle: 'Démonstration vidéo :' },
+  projects: { eyebrow: 'Projets techniques', title: 'Je garde les mains dans le code.', description: 'Découvrez le parcours client de B Market, un jeu de négociation sur mobile et deux projets universitaires.', academicLabel: 'Projets académiques', featured: 'Projet phare', technical: 'Projet technique', product: 'Voir le produit', source: 'Code source', demo: 'Voir sur YouTube', play: 'Lire la démo de', videoTitle: 'Démonstration vidéo de' },
   journey: { eyebrow: 'Parcours', title: 'Logiciel et achats IT', description: 'Des expériences en logiciel et en achats IT. Une formation qui complète ce parcours.', experiences: 'Expériences professionnelles', experienceCount: 'postes', experienceAria: 'Expériences professionnelles, de la plus récente à la plus ancienne', education: 'Formations', educationCount: 'diplômes', educationAria: 'Formations, de la plus récente à la plus ancienne', currentJob: 'Poste actuel', pastJob: 'Poste terminé', currentEducation: 'Formation en cours', pastEducation: 'Formation terminée' },
   contact: { eyebrow: 'Contact', title: 'Parlons de ce qu’on peut construire.', scheduleCall: 'Programmer un appel', writeEmail: 'Écrire un email' },
   footer: { label: 'Achats IT × Ingénierie logicielle', navAria: 'Navigation de pied de page' },
@@ -57,7 +57,7 @@ const englishUi: UiCopy = {
   language: { switchToFrench: 'Passer en français', switchToEnglish: 'Switch to English', current: 'Current language' },
   expertise: { eyebrow: 'Expertise', title: 'Two areas of expertise. One perspective.', description: 'I connect business, financial and technical considerations to make better digital decisions.' },
   caseStudies: { eyebrow: 'Selected work', title: 'Choosing software and building it.', description: 'I evaluated payment solutions at La Poste and built a reservation system for my family’s butcher shop.' },
-  projects: { eyebrow: 'Technical projects', title: 'I still build with code.', description: 'Explore B Market’s reservation process, a mobile negotiation game and two university projects.', academicLabel: 'Academic projects', featured: 'Featured project', technical: 'Technical project', product: 'View product', source: 'Source code', demo: 'Watch demo', videoTitle: 'Video demo:' },
+  projects: { eyebrow: 'Technical projects', title: 'I still build with code.', description: 'Explore B Market’s reservation process, a mobile negotiation game and two university projects.', academicLabel: 'Academic projects', featured: 'Featured project', technical: 'Technical project', product: 'View product', source: 'Source code', demo: 'Watch on YouTube', play: 'Play the demo for', videoTitle: 'Video demo for' },
   journey: { eyebrow: 'Journey', title: 'Software and IT procurement', description: 'Experience in software and IT procurement, supported by a focused academic background.', experiences: 'Professional experience', experienceCount: 'roles', experienceAria: 'Professional experience, most recent first', education: 'Education', educationCount: 'degrees', educationAria: 'Education, most recent first', currentJob: 'Current role', pastJob: 'Previous role', currentEducation: 'Current program', pastEducation: 'Completed program' },
   contact: { eyebrow: 'Contact', title: 'Let’s talk about what we can build.', scheduleCall: 'Schedule a call', writeEmail: 'Send an email' },
   footer: { label: 'IT Procurement × Software Engineering', navAria: 'Footer navigation' },
@@ -127,14 +127,21 @@ const englishProjects: Project[] = [
       'GitHub Actions runs tests and deploys the Docker image to a VPS',
     ],
     tags: bMarket.tags, href: bMarket.href, repo: bMarket.repo, demo: bMarket.demo,
-    video: {
-      poster: bMarket.poster, label: 'B Market demo, 32 seconds, silent with French text', linkLabel: 'Demo (MP4, French)',
-      caption: 'Silent demo in French · 32 s. A customer adds recipe ingredients to the basket, sees an estimated price and is asked to approve changes if an item is unavailable. The shop window shows the shared rotisserie stock count.',
-    },
+    videoCaption: 'Silent demo in French · 32 s. A customer adds recipe ingredients to the basket, sees an estimated price and is asked to approve changes if an item is unavailable. The shop window shows the shared rotisserie stock count.',
     brief: { href: bMarket.brief, label: 'Project brief (PDF, French)' },
   },
   { id: 'mts', type: 'academic', title: 'MTS', summary: 'Application designed for a transport company. It tracks driver pay, archives delivery notes and manages client companies. It helps teams find a note and its details when resolving incidents.', features: ['Driver, client and payment management', 'Delivery-note search and archiving', 'Excel export'], tags: ['Spring Boot', 'Angular', 'PostgreSQL'], demo: 'https://www.youtube.com/watch?v=TurXDLKvCBU' },
-  { id: 'deal-hearts', type: 'personal', title: 'Deal Hearts', summary: 'Narrative mobile game that turns negotiation fundamentals into choices, consequences and debriefs.', features: ['Offline educational visual novel', 'Deterministic choice engine and versioned content', 'Local saves and skill-based progression'], tags: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Zod'], demo: 'https://youtu.be/zwlI8cqxfh8' },
+  {
+    id: 'deal-hearts', type: 'personal', title: 'Deal Hearts',
+    summary: 'Why renew 120 subscriptions for 80 users? In this mobile game, players investigate, negotiate with the supplier and see how their decisions affect costs over three years.',
+    features: [
+      'Six IT procurement missions across five cities',
+      'New contacts unlock destinations',
+      'Offline play with local saves',
+    ],
+    tags: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Zod'], demo: dealHeartsDemo,
+    videoCaption: 'Silent demo in French · 32 s. Two pixel art missions in Lyon and Dublin, followed by the Festival Minuit duel.',
+  },
   { id: 'monkey-quest', type: 'academic', title: 'MonkeyQuest', summary: 'Urban challenge app in Grenoble, designed around discovery and local interaction.', features: ['Interactive map', 'Authentication and profiles', 'Geolocation and visits'], tags: ['Spring Boot', 'Angular', 'Heroku'], demo: 'https://www.youtube.com/watch?v=t_VteTAYGzc' },
 ]
 

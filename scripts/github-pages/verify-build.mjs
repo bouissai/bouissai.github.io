@@ -46,10 +46,15 @@ export async function verifyBuild({ projectRoot = process.cwd(), outDir = 'dist'
   try { files = await filesUnder(dist) } catch { return [`missing build directory: ${outDir}`] }
   const relativeFiles = new Set(files.map((file) => relative(dist, file).split('\\').join('/')))
   if (!relativeFiles.has('index.html')) errors.push('missing dist/index.html')
+  for (const asset of relativeFiles) {
+    if (/^projects\/(bmarket|deal-hearts)\/.*\.mp4$/i.test(asset)) {
+      errors.push(`unexpected local video for a YouTube demo: /${asset}`)
+    }
+  }
   // Vue binds these URLs at runtime, so the HTML and CSS scan cannot see them.
   for (const asset of [
     'docs/CV_Ilyass_achat.pdf', 'docs/Resume.pdf',
-    'projects/bmarket/demo.mp4', 'projects/bmarket/apercu.jpg', 'projects/bmarket/fiche-projet.pdf',
+    'projects/bmarket/fiche-projet.pdf',
   ]) {
     if (!relativeFiles.has(asset)) errors.push(`missing required asset: /${asset}`)
   }

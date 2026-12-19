@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   caseStudies,
+  dealHeartsDemo,
   expertise,
   heroContent,
   journey,
@@ -43,10 +44,11 @@ describe('portfolio content', () => {
 
     expect(dealHearts).toMatchObject({
       title: 'Deal Hearts',
-      demo: 'https://youtu.be/zwlI8cqxfh8',
+      demo: dealHeartsDemo,
+      videoCaption: expect.stringContaining('32 s'),
     })
     expect(dealHearts?.tags).toEqual(expect.arrayContaining(['React Native', 'Expo', 'SQLite']))
-    expect(dealHearts?.demo).toBe('https://youtu.be/zwlI8cqxfh8')
+    expect(dealHearts?.demo).toMatch(/^https:\/\/youtu\.be\/[\w-]{11}$/)
   })
 
   it('describes MTS around the transport company workflow', () => {

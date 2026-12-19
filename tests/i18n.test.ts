@@ -23,6 +23,13 @@ describe('portfolio language mode', () => {
     expect(localizedPortfolio.value.ui.companion.projets).toBe('Code side')
   })
 
+  it('shares the same YouTube demos in both languages', () => {
+    const demos = () => localizedPortfolio.value.projects.map(({ id, demo }) => [id, demo])
+    const frenchDemos = demos()
+    setLocale('en')
+    expect(demos()).toEqual(frenchDemos)
+  })
+
   it.each([
     ['fr', 'Sept. 2025 à nov. 2026', 'Sept. 2022 à sept. 2024', 'Sept. 2025 à sept. 2026'],
     ['en', 'Sep. 2025 to Nov. 2026', 'Sep. 2022 to Sep. 2024', 'Sep. 2025 to Sep. 2026'],

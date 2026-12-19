@@ -2,14 +2,25 @@
 import type { Project } from '@/data/portfolio'
 import { localizedPortfolio } from '@/i18n'
 import { ArrowUpRight, Play } from 'lucide-vue-next'
+import { computed, nextTick, ref } from 'vue'
 
-defineProps<{ project: Project; featured?: boolean }>()
+const props = defineProps<{ project: Project; featured?: boolean }>()
 const content = localizedPortfolio
+const player = ref<HTMLIFrameElement>()
+const playing = ref(false)
+const videoId = computed(() => {
+  const demo = props.project.demo
+  if (!demo) return
+  const url = new URL(demo)
+  const id = url.hostname === 'youtu.be' ? url.pathname.slice(1) : url.searchParams.get('v')
+  return id && /^[\w-]{11}$/.test(id) ? id : undefined
+})
+const captionId = computed(() => props.project.videoCaption ? `${props.project.id}-caption` : undefined)
 
-const embedUrl = (url?: string) => {
-  if (!url) return ''
-  const videoId = url.includes('youtu.be/') ? url.split('youtu.be/')[1]?.split(/[?&]/)[0] : new URL(url).searchParams.get('v')
-  return videoId ? `https://www.youtube-nocookie.com/embed/${videoId}` : url
+async function playDemo() {
+  playing.value = true
+  await nextTick()
+  player.value?.focus({ preventScroll: true })
 }
 </script>
 
@@ -19,24 +30,38 @@ const embedUrl = (url?: string) => {
       <p class="eyebrow">{{ featured ? content.ui.projects.featured : content.ui.projects.technical }}</p>
       <span class="font-[var(--font-mono)] text-xs text-[var(--color-muted)]">{{ project.tags[0] }}</span>
     </div>
-    <figure v-if="project.video && project.demo" class="mt-5">
-      <video
-        :src="project.demo"
-        :poster="project.video.poster"
-        :aria-label="project.video.label"
-        :aria-describedby="`${project.id}-caption`"
-        class="block aspect-video w-full rounded-[1rem] bg-[var(--color-canvas-deep)] object-contain"
-        controls
-        playsinline
-        preload="none"
-      >
-        <a :href="project.demo">{{ project.video.linkLabel }}</a>
-      </video>
-      <figcaption :id="`${project.id}-caption`" class="mt-3 text-sm leading-6 text-[var(--color-muted)]">{{ project.video.caption }}</figcaption>
+    <figure v-if="videoId" class="mt-5">
+      <div class="aspect-video overflow-hidden rounded-[1rem] bg-[var(--color-canvas-deep)]">
+        <iframe
+          v-if="playing"
+          ref="player"
+          :src="`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&amp;playsinline=1`"
+          :title="`${content.ui.projects.videoTitle} ${project.title}`"
+          :aria-describedby="captionId"
+          class="h-full w-full"
+          allow="autoplay; encrypted-media; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+        <button
+          v-else
+          type="button"
+          :aria-label="`${content.ui.projects.play} ${project.title}`"
+          :aria-describedby="captionId"
+          class="group/demo relative grid h-full w-full place-items-center focus-visible:outline-offset-[-4px]"
+          @click="playDemo"
+        >
+          <img
+            :src="`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`"
+            alt="" loading="lazy" decoding="async" width="480" height="360"
+            class="absolute inset-0 h-full w-full object-cover"
+          />
+          <span class="relative grid h-12 w-16 place-items-center rounded-xl bg-black/80 text-white transition-colors group-hover/demo:bg-red-600 group-focus-visible/demo:bg-red-600">
+            <Play class="h-6 w-6 fill-current" aria-hidden="true" />
+          </span>
+        </button>
+      </div>
+      <figcaption v-if="project.videoCaption" :id="captionId" class="mt-3 text-sm leading-6 text-[var(--color-muted)]">{{ project.videoCaption }}</figcaption>
     </figure>
-    <div v-else-if="project.demo" class="mt-5 aspect-[16/10] overflow-hidden rounded-[1rem] bg-[var(--color-canvas-deep)]">
-      <iframe :src="embedUrl(project.demo)" :title="`${content.ui.projects.videoTitle} ${project.title}`" class="h-full w-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-    </div>
     <h3 class="mt-5 font-[var(--font-display)] text-3xl font-semibold tracking-[-0.04em] transition-colors group-hover:text-[var(--color-accent-strong)]">{{ project.title }}</h3>
     <p class="body-copy mt-4 leading-7">{{ project.summary }}</p>
     <ul class="mt-6 space-y-2 text-sm text-[var(--color-muted)]">
@@ -49,7 +74,7 @@ const embedUrl = (url?: string) => {
       <a v-if="project.brief" :href="project.brief.href" target="_blank" rel="noreferrer" class="text-link text-sm">{{ project.brief.label }} <ArrowUpRight class="h-4 w-4" aria-hidden="true" /></a>
       <a v-if="project.href" :href="project.href" target="_blank" rel="noreferrer" class="text-link text-sm">{{ content.ui.projects.product }} <ArrowUpRight class="h-4 w-4" aria-hidden="true" /></a>
       <a v-if="project.repo" :href="project.repo" target="_blank" rel="noreferrer" class="text-link text-sm">{{ content.ui.projects.source }} <ArrowUpRight class="h-4 w-4" aria-hidden="true" /></a>
-      <a v-if="project.demo" :href="project.demo" target="_blank" rel="noreferrer" class="text-link text-sm">{{ project.video?.linkLabel ?? content.ui.projects.demo }} <Play class="h-4 w-4" aria-hidden="true" /></a>
+      <a v-if="project.demo" :href="project.demo" target="_blank" rel="noreferrer" class="text-link text-sm">{{ content.ui.projects.demo }} <Play class="h-4 w-4" aria-hidden="true" /></a>
     </div>
   </article>
 </template>
